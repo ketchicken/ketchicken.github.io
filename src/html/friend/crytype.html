@@ -39,7 +39,7 @@
             if (rand < randomness) {
                 amount_to_insert = Math.floor(Math.random() * 3 + 0);
                 to_add = punctuation.includes(reg_text[i]) ? reg_text[i] : punctuation[Math.floor(Math.random() * punctuation.length)];
-                new_text = new_text.substring(0, j) + reg_text[i] * amount_to_insert;
+                new_text = new_text.substring(0, j) + reg_text[i].repeat(amount_to_insert);
                 j += amount_to_insert;
             }
 
