@@ -7,7 +7,7 @@
 <body>
 	
     <input type="text" id="query" style="width:295px">
-    <input type="button" value="textbox" onClick="cryify()"/>
+    <input type="button" value="cryify" onClick="cryify()"/>
     <div class="slidecontainer">
         <input type="range" min="1" max="100" value="50" class="slider" id="randomness">
     </div>
@@ -26,6 +26,7 @@
     function cryify(){
         var reg_text = document.getElementById('query').value;
         var randomness = document.getElementById('randomness') / 100.0;
+        alert(randomness);
         var dampen = randomness / 2;
         var resulttext = document.querySelector("#results p");
 
