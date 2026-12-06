@@ -26,7 +26,6 @@
     function cryify(){
         var reg_text = document.getElementById('query').value;
         var randomness = document.getElementById('randomness').value / 100.0;
-        alert(randomness);
         var dampen = randomness / 4;
         var resulttext = document.querySelector("#results p");
 
@@ -37,39 +36,40 @@
         while (i < reg_text.length) {
             rand = Math.random();
             // Insert punctuation
-            if (rand < randomness && punctuation.includes(reg_text[i])) {
-                alert("inserted_punctuation");
-                amount_to_insert = Math.floor(Math.random() * 3 + 1)
+            if (rand < randomness) {
+                amount_to_insert = Math.floor(Math.random() * 3 + 0);
+                to_add = punctuation.includes(reg_text[i]) ? reg_text[i] : punctuation[Math.floor(Math.random() * punctuation.length)];
                 new_text = new_text.substring(0, j) + reg_text[i] * amount_to_insert;
                 j += amount_to_insert;
             }
 
+            rand = Math.random();
             // Double characters
-            else if (rand < randomness) {
-                alert("inserted_double");
+            if (rand < randomness) {
                 new_text = new_text.substring(0, j) + reg_text[i];
                 j++;
+                i++;
             }
 
             rand = Math.random();
             // Random case-switching
             if (rand < randomness - dampen && isalpha(reg_text[i])) {
-                alert("swapped_letter");
                 let swapped_letter = reg_text[i] ==  reg_text[i].toLowerCase ? reg_text[i].toUpperCase() : reg_text[i].toLowerCase()
                 new_text = new_text.substring(0, j) + swapped_letter;
                 j++;
+                i++;
             }
 
             // Random swap
-            if (rand < randomness - dampen && (i + 1) < reg_text.length){
+            else if (rand < randomness - dampen && (i + 1) < reg_text.length){
                 let next_letter = reg_text[i];
                 let prev_letter = reg_text[i+1];
 
                 new_text = new_text.substring(0, j) + prev_letter + next_letter;
                 j += 2;
+                i++;
             }
 
-            i++;
         }
 
         resulttext.innerHTML = new_text;
