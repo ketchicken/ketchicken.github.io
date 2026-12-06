@@ -49,13 +49,11 @@
             if (rand < randomness) {
                 new_text = new_text.substring(0, j) + reg_text[i].repeat(2);
                 j+=2;
-                i++;
             }
             else {
                 // single character append if else
                 new_text = new_text.substring(0, j) + reg_text[i];
                 j++;
-                i++;
             }
 
             rand = Math.random();
@@ -64,7 +62,6 @@
                 let swapped_letter = reg_text[i] ==  reg_text[i].toLowerCase() ? reg_text[i].toUpperCase() : reg_text[i].toLowerCase()
                 new_text = new_text.substring(0, j) + swapped_letter;
                 j++;
-                i++;
             }
 
             rand = Math.random();
@@ -75,8 +72,9 @@
 
                 new_text = new_text.substring(0, j) + prev_letter + next_letter;
                 j += 2;
-                i++;
             }
+
+            i++;
 
         }
 
