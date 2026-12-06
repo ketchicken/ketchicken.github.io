@@ -6,11 +6,11 @@
 
 <body>
 	
-    <input type="text" id="query" style="width:295px">
-    <input type="button" value="cryify" onClick="cryify()"/>
+    <input type="text" id="query" style="width:295px"/>
     <div class="slidecontainer">
         <input type="range" min="1" max="100" value="50" class="slider" id="randomness">
     </div>
+    <input type="button" value="cryify" onClick="cryify()"/>
     <div id="results">
         <p>output</p>
     </div>
@@ -26,35 +26,42 @@
     function cryify(){
         var reg_text = document.getElementById('query').value;
         var randomness = document.getElementById('randomness').value / 100.0;
-        var dampen = randomness / 2;
+        alert(randomness);
+        var dampen = randomness / 4;
         var resulttext = document.querySelector("#results p");
 
         let new_text = "";
+        let rand = Math.random();
         let i = 0;
         let j = 0;
         while (i < reg_text.length) {
+            rand = Math.random();
             // Insert punctuation
-            if (Math.random() < randomness && punctuation.includes(reg_text[i])) {
+            if (rand < randomness && punctuation.includes(reg_text[i])) {
+                alert("inserted_punctuation");
                 amount_to_insert = Math.floor(Math.random() * 3 + 1)
                 new_text = new_text.substring(0, j) + reg_text[i] * amount_to_insert;
                 j += amount_to_insert;
             }
 
             // Double characters
-            else if (Math.random() < randomness) {
+            else if (rand < randomness) {
+                alert("inserted_double");
                 new_text = new_text.substring(0, j) + reg_text[i];
                 j++;
             }
 
+            rand = Math.random();
             // Random case-switching
-            else if (Math.random() < randomness + dampen && isalpha(reg_text[i])) {
+            if (rand < randomness - dampen && isalpha(reg_text[i])) {
+                alert("swapped_letter");
                 let swapped_letter = reg_text[i] ==  reg_text[i].toLowerCase ? reg_text[i].toUpperCase() : reg_text[i].toLowerCase()
                 new_text = new_text.substring(0, j) + swapped_letter;
                 j++;
             }
 
             // Random swap
-            else if (Math.random() < randomness + dampen && i + 1 < reg_text.length){
+            if (rand < randomness - dampen && (i + 1) < reg_text.length){
                 let next_letter = reg_text[i];
                 let prev_letter = reg_text[i+1];
 
