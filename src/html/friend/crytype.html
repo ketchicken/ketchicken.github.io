@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<meta name="viewport" content="width=device-width">
+<title>crytype generator</title>
+<style>
+</style>
+
+<body>
+	
+    <input type="text" id="query" style="width:295px">
+    <input type="button" value="textbox" onClick="cryify()"/>
+    <div class="slidecontainer">
+        <input type="range" min="1" max="100" value="50" class="slider" id="temperature">
+    </div>
+    <div id="results">
+        <p>output</p>
+    </div>
+
+
+</body>
+
+<script>
+    
+    const punctuation = [".", ";", ","];
+    const isalpha = str => /^[a-zA-Z]*$/.test(str);
+
+    function cryify(){
+        var reg_text = document.getElementById('query').value;
+        var randomness = document.getElementById('randomness') / 100.0;
+        var dampen = randomness / 2;
+        var resulttext = document.querySelector("#results p");
+
+        let i = 0;
+        while (i < reg_text.length) {
+            // Insert punctuation
+            if (Math.random() < randomness && punctuation.includes(reg_text[i])) {
+                amount_to_insert = Math.floor(Math.random() * 3 + 1)
+                reg_text = reg_text.substring(0, i) + reg_text[i] * amount_to_insert + reg_text.substring(i, reg_text.length);
+            }
+
+            // Double characters
+            else if (Math.random() < randomness) {s
+                reg_text = reg_text.substring(0, i) + reg_text[i] + reg_text.substring(i, reg_text.length);
+            }
+
+            // Random case-switching
+            else if (Math.random() < randomness + dampen && isalpha(reg_text[i])) {
+                let swapped_letter = reg_text[i] ==  reg_text[i].toLowerCase ? reg_text[i].toUpperCase() : reg_text[i].toLowerCase()
+                reg_text = reg_text.substring(0, i) + swapped_letter + reg_text.substring(i, reg_text.length);
+            }
+
+            // Random swap
+            else if (Math.random() < randomness + dampen && i + 1 < reg_text.length){
+                let next_letter = reg_text[i];
+                let prev_letter = reg_text[i+1];
+
+                reg_text = reg_text.substring(0, i) + prev_letter + next_letter + reg_text.substring(i+1, reg_text.length);
+            }
+
+            i++;
+        }
+
+        resulttext.innerHTML = reg_text;
+    }
+
+</script>
