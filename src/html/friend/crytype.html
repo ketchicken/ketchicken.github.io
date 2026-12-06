@@ -29,24 +29,29 @@
         var dampen = randomness / 2;
         var resulttext = document.querySelector("#results p");
 
+        let new_text = "";
         let i = 0;
+        let j = 0;
         while (i < reg_text.length) {
             alert("in loop: " + reg_text)
             // Insert punctuation
             if (Math.random() < randomness && punctuation.includes(reg_text[i])) {
                 amount_to_insert = Math.floor(Math.random() * 3 + 1)
-                reg_text = reg_text.substring(0, i) + reg_text[i] * amount_to_insert + reg_text.substring(i, reg_text.length);
+                new_text = new_text.substring(0, j) + reg_text[i] * amount_to_insert;
+                j += amount_to_insert;
             }
 
             // Double characters
             else if (Math.random() < randomness) {s
-                reg_text = reg_text.substring(0, i) + reg_text[i] + reg_text.substring(i, reg_text.length);
+                new_text = new_text.substring(0, j) + reg_text[i];
+                j++;
             }
 
             // Random case-switching
             else if (Math.random() < randomness + dampen && isalpha(reg_text[i])) {
                 let swapped_letter = reg_text[i] ==  reg_text[i].toLowerCase ? reg_text[i].toUpperCase() : reg_text[i].toLowerCase()
-                reg_text = reg_text.substring(0, i) + swapped_letter + reg_text.substring(i, reg_text.length);
+                new_text = new_text.substring(0, j) + swapped_letter;
+                j++;
             }
 
             // Random swap
@@ -54,13 +59,14 @@
                 let next_letter = reg_text[i];
                 let prev_letter = reg_text[i+1];
 
-                reg_text = reg_text.substring(0, i) + prev_letter + next_letter + reg_text.substring(i+1, reg_text.length);
+                new_text = new_text.substring(0, j) + prev_letter + next_letter;
+                j += 2;
             }
 
             i++;
         }
 
-        resulttext.innerHTML = reg_text;
+        resulttext.innerHTML = new_text;
     }
 
 </script>
