@@ -8,7 +8,7 @@
 	
     <input type="text" id="query" style="width:295px"/>
     <div class="slidecontainer">
-        <input type="range" min="1" max="100" value="50" class="slider" id="randomness">
+        <input type="range" min="0" max="100" value="50" class="slider" id="randomness">
     </div>
     <input type="button" value="cryify" onClick="cryify()"/>
     <div id="results">
@@ -37,7 +37,7 @@
             
             rand = Math.random();
             // Insert punctuation
-            if (rand < randomness - dampen/2) {
+            if (rand < randomness - dampen) {
                 amount_to_insert = Math.floor(Math.random() * 3 + 1);
                 to_add = punctuation.includes(reg_text[i]) ? reg_text[i] : punctuation[Math.floor(Math.random() * punctuation.length)];
                 new_text = new_text.substring(0, j) + to_add.repeat(amount_to_insert);
@@ -47,7 +47,20 @@
             rand = Math.random();
             // Double characters
             if (rand < randomness - dampen) {
-                new_text = new_text.substring(0, j) + reg_text[i].repeat(2);
+                // insert some punctuations within doubles
+                amt_punc_to_insert = Math.floor(Math.random() * 2);
+                punc = punctuation[Math.floor(Math.random() * punctuation.length)];
+                amount_to_insert = Math.floor(Math.random() * 3 + 1);
+                let tempstr = "";
+                for (let k = 0; k < amt_punc_to_insert + amount_to_insert; k++){
+                    if (amt_punc_to_insert > 0 && Math.random() < 0.5){
+                        amt_punc_to_insert -= 1;
+                        tempstr += punc;
+                    }else{
+                        tempstr+= reg_text[i]
+                    }
+                }
+                new_text = new_text.substring(0, j) + tempstr;
                 j+=2;
             }
             else {
