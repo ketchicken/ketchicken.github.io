@@ -38,7 +38,7 @@
             rand = Math.random();
             // Insert punctuation
             if (rand < randomness - dampen/2) {
-                amount_to_insert = Math.floor(Math.random() * 4 + 1);
+                amount_to_insert = Math.floor(Math.random() * 3 + 1);
                 to_add = punctuation.includes(reg_text[i]) ? reg_text[i] : punctuation[Math.floor(Math.random() * punctuation.length)];
                 new_text = new_text.substring(0, j) + to_add.repeat(amount_to_insert);
                 j += amount_to_insert;
@@ -46,7 +46,7 @@
 
             rand = Math.random();
             // Double characters
-            if (rand < randomness - dampen/2) {
+            if (rand < randomness - dampen) {
                 new_text = new_text.substring(0, j) + reg_text[i].repeat(2);
                 j+=2;
             }
@@ -58,7 +58,7 @@
 
             rand = Math.random();
             // Random case-switching
-            if (rand < randomness - dampen && isalpha(reg_text[i])) {
+            if (rand < randomness - dampen * 1.5 && isalpha(reg_text[i])) {
                 let swapped_letter = reg_text[i] ==  reg_text[i].toLowerCase() ? reg_text[i].toUpperCase() : reg_text[i].toLowerCase()
                 new_text = new_text.substring(0, j) + swapped_letter;
                 j++;
@@ -66,7 +66,7 @@
 
             rand = Math.random();
             // Random swap
-            if (rand < randomness - dampen && (i + 1) < reg_text.length){
+            if (rand < randomness - dampen * 1.5 && (i + 1) < reg_text.length){
                 let next_letter = reg_text[i];
                 let prev_letter = reg_text[i+1];
 
