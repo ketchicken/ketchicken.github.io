@@ -37,7 +37,7 @@
             rand = Math.random();
             // Insert punctuation
             if (rand < randomness * 0.75 || !isalpha(reg_text[i])) {
-                amount_to_insert = Math.floor(Math.random() * 3 + 0);
+                amount_to_insert = Math.floor(Math.random() * 3 + 1);
                 to_add = punctuation.includes(reg_text[i]) ? reg_text[i] : punctuation[Math.floor(Math.random() * punctuation.length)];
                 new_text = new_text.substring(0, j) + to_add.repeat(amount_to_insert);
                 j += amount_to_insert;
