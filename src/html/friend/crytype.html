@@ -26,7 +26,6 @@
     function cryify(){
         var reg_text = document.getElementById('query').value;
         var randomness = document.getElementById('randomness').value / 100.0;
-        var dampen = randomness / 2;
         var resulttext = document.querySelector("#results p");
 
         let new_text = "";
@@ -37,7 +36,7 @@
             
             rand = Math.random();
             // Insert punctuation
-            if (rand < randomness - dampen || !isalpha(reg_text[i])) {
+            if (rand < randomness * 0.75 || !isalpha(reg_text[i])) {
                 amount_to_insert = Math.floor(Math.random() * 3 + 0);
                 to_add = punctuation.includes(reg_text[i]) ? reg_text[i] : punctuation[Math.floor(Math.random() * punctuation.length)];
                 new_text = new_text.substring(0, j) + to_add.repeat(amount_to_insert);
@@ -46,7 +45,7 @@
 
             rand = Math.random();
             // Double characters
-            if (rand < randomness - dampen) {
+            if (rand < randomness * 0.50) {
                 // insert some punctuations within doubles
                 amt_punc_to_insert = Math.floor(Math.random() * 2);
                 punc = punctuation[Math.floor(Math.random() * punctuation.length)];
@@ -71,7 +70,7 @@
 
             rand = Math.random();
             // Random case-switching
-            if (rand < randomness - dampen * 1.5 && isalpha(reg_text[i])) {
+            if (rand < randomness * 0.25 && isalpha(reg_text[i])) {
                 let swapped_letter = reg_text[i] ==  reg_text[i].toLowerCase() ? reg_text[i].toUpperCase() : reg_text[i].toLowerCase()
                 new_text = new_text.substring(0, j) + swapped_letter;
                 j++;
@@ -79,7 +78,7 @@
 
             rand = Math.random();
             // Random swap
-            if (rand < randomness - dampen * 1.5 && (i + 1) < reg_text.length){
+            if (rand < randomness * 0.25 && (i + 1) < reg_text.length){
                 let next_letter = reg_text[i];
                 let prev_letter = reg_text[i+1];
 
